@@ -35,10 +35,12 @@ public:
     void setDaysBorrowed(int days);
     void setBorrowStatus(bool status);
 
-    // Methods
+    // Functional Methods
     void displayBook() const;
     bool isOverdue() const;
     double calculateFine() const;
+    void borrowBook(string borrower, int days);
+    void returnBook();
 };
 
 #endif

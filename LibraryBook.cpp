@@ -3,69 +3,86 @@
 #include <iomanip>
 using namespace std;
 
-// Default Constructor
+// ── Default Constructor ──────────────────────────────────────────────────────
 LibraryBook::LibraryBook() {
-    bookID = 0;
-    title = "";
-    author = "";
+    bookID       = 0;
+    title        = "Unknown";
+    author       = "Unknown";
     borrowerName = "";
     daysBorrowed = 0;
-    isBorrowed = false;
+    isBorrowed   = false;
 }
 
-// Parameterized Constructor
+// ── Parameterized Constructor ────────────────────────────────────────────────
 LibraryBook::LibraryBook(int id, string t, string a) {
-    bookID = id;
-    title = t;
-    author = a;
+    bookID       = id;
+    title        = t;
+    author       = a;
     borrowerName = "";
     daysBorrowed = 0;
-    isBorrowed = false;
+    isBorrowed   = false;
 }
 
-// Destructor
+// ── Destructor ───────────────────────────────────────────────────────────────
 LibraryBook::~LibraryBook() {
-    cout << "[Book \"" << title << "\" removed from system]\n";
+    cout << "[Destructor called] Book object \"" << title << "\" has been destroyed.\n";
 }
 
-// Getters
-int LibraryBook::getBookID() const { return bookID; }
-string LibraryBook::getTitle() const { return title; }
-string LibraryBook::getAuthor() const { return author; }
+// ── Getters ──────────────────────────────────────────────────────────────────
+int    LibraryBook::getBookID()       const { return bookID; }
+string LibraryBook::getTitle()        const { return title; }
+string LibraryBook::getAuthor()       const { return author; }
 string LibraryBook::getBorrowerName() const { return borrowerName; }
-int LibraryBook::getDaysBorrowed() const { return daysBorrowed; }
-bool LibraryBook::getBorrowStatus() const { return isBorrowed; }
+int    LibraryBook::getDaysBorrowed() const { return daysBorrowed; }
+bool   LibraryBook::getBorrowStatus() const { return isBorrowed; }
 
-// Setters
-void LibraryBook::setBookID(int id) { bookID = id; }
-void LibraryBook::setTitle(string t) { title = t; }
-void LibraryBook::setAuthor(string a) { author = a; }
-void LibraryBook::setBorrowerName(string name) { borrowerName = name; }
-void LibraryBook::setDaysBorrowed(int days) { daysBorrowed = days; }
-void LibraryBook::setBorrowStatus(bool status) { isBorrowed = status; }
+// ── Setters ──────────────────────────────────────────────────────────────────
+void LibraryBook::setBookID(int id)        { bookID = id; }
+void LibraryBook::setTitle(string t)       { title = t; }
+void LibraryBook::setAuthor(string a)      { author = a; }
+void LibraryBook::setBorrowerName(string n){ borrowerName = n; }
+void LibraryBook::setDaysBorrowed(int d)   { daysBorrowed = d; }
+void LibraryBook::setBorrowStatus(bool s)  { isBorrowed = s; }
 
-// Display book details
+// ── Display a single book ────────────────────────────────────────────────────
 void LibraryBook::displayBook() const {
-    cout << "------------------------------\n";
-    cout << "ID     : " << bookID << "\n";
-    cout << "Title  : " << title << "\n";
-    cout << "Author : " << author << "\n";
-    cout << "Status : " << (isBorrowed ? "Borrowed" : "Available") << "\n";
+    cout << left
+         << setw(6)  << bookID
+         << setw(28) << title
+         << setw(22) << author
+         << setw(7)  << (isBorrowed ? "Yes" : "No");
+
     if (isBorrowed) {
-        cout << "Borrower: " << borrowerName << "\n";
-        cout << "Days    : " << daysBorrowed << "\n";
+        cout << setw(18) << borrowerName
+             << setw(5)  << daysBorrowed << " days";
         if (isOverdue())
-            cout << "Fine    : $" << fixed << setprecision(2) << calculateFine() << "\n";
+            cout << "  *** OVERDUE (Fine: " << fixed << setprecision(2)
+                 << calculateFine() << " RWF) ***";
     }
+    cout << "\n";
 }
 
-// Max allowed days = 14
+// ── Overdue logic: more than 14 days = overdue ───────────────────────────────
 bool LibraryBook::isOverdue() const {
     return isBorrowed && daysBorrowed > 14;
 }
 
-// Fine: $0.50 per extra day
+// ── Fine: 50 RWF per extra day beyond the 14-day limit ──────────────────────
 double LibraryBook::calculateFine() const {
     if (!isOverdue()) return 0.0;
-    return (daysBorrowed - 14) * 0.50;
+    return (daysBorrowed - 14) * 50.0;
+}
+
+// ── Borrow a book ────────────────────────────────────────────────────────────
+void LibraryBook::borrowBook(string borrower, int days) {
+    isBorrowed   = true;
+    borrowerName = borrower;
+    daysBorrowed = days;
+}
+
+// ── Return a book ────────────────────────────────────────────────────────────
+void LibraryBook::returnBook() {
+    isBorrowed   = false;
+    borrowerName = "";
+    daysBorrowed = 0;
 }
