@@ -1,0 +1,276 @@
+KIGALI INDEPENDENT UNIVERSITY
+Faculty of Computer Science
+Computer Programming in C++
+Academic Year 2025-2026
+
+QUESTION 2 – Essay on Object-Oriented Programming Concepts in C++
+
+---
+
+INTRODUCTION
+
+Object-Oriented Programming, commonly known as OOP, is a programming
+approach that organizes software around objects and classes rather than
+just functions and logic. In C++, OOP provides powerful tools that help
+developers write programs that are easier to understand, maintain, and
+expand. Among the most important of these tools are inheritance,
+polymorphism, and dynamic memory allocation. In this essay, I will
+discuss each of these concepts in detail, explaining how they work,
+why they matter, and how they are used in real C++ programs.
+
+
+---
+
+PART 1: INHERITANCE IN C++
+
+When I first learned about inheritance, the simplest way I understood
+it was through a real-life comparison. Just as a child inherits
+characteristics from their parents, in C++ a derived class can inherit
+attributes and methods from a base class. This means we do not have to
+write the same code twice — the child class automatically gets
+everything the parent class has, and can also add its own features.
+
+The class that gives its properties is called the base class (or parent
+class), and the class that receives them is called the derived class
+(or child class). The syntax in C++ looks like this:
+
+   class Animal {
+   public:
+       string name;
+       void eat() { cout << name << " is eating.\n"; }
+   };
+
+   class Dog : public Animal {
+   public:
+       void bark() { cout << name << " is barking.\n"; }
+   };
+
+In this example, Dog does not need to declare the attribute "name" or
+the method eat() — it already has them through inheritance. This saves
+time and avoids repeating code.
+
+There are four main types of inheritance in C++:
+
+1. Single Inheritance — A derived class inherits from only one base
+   class. This is the simplest and most common form.
+   Example: class Dog : public Animal { };
+
+2. Multiple Inheritance — A derived class inherits from more than one
+   base class at the same time.
+   Example: class C : public A, public B { };
+   This is useful when a class needs features from two different
+   sources, though it must be handled carefully to avoid conflicts.
+
+3. Multilevel Inheritance — This forms a chain where a derived class
+   itself becomes a base class for another class.
+   Example:
+   class Animal { };
+   class Dog : public Animal { };
+   class Puppy : public Dog { };
+   Here, Puppy inherits from Dog, which itself inherited from Animal.
+
+4. Hierarchical Inheritance — Multiple classes inherit from the same
+   single base class.
+   Example:
+   class Animal { };
+   class Dog : public Animal { };
+   class Cat : public Animal { };
+   Both Dog and Cat share the same parent.
+
+The biggest advantage of inheritance is that it reduces code
+duplication. If we need to change a shared behavior, we only update
+the base class and all derived classes automatically get the change.
+This also makes the codebase much easier to manage as a project grows.
+In large software systems, inheritance helps organize classes into
+logical groups, making the program structure cleaner and easier to
+follow.
+
+
+---
+
+PART 2: POLYMORPHISM IN C++
+
+Polymorphism comes from a Greek word meaning "many forms." In C++, it
+refers to the ability of a function or operator to behave differently
+depending on the situation. I find polymorphism one of the most
+interesting OOP concepts because it makes code much more flexible —
+you can write one instruction and have it do different things based
+on what object or data you are working with.
+
+C++ supports two types of polymorphism:
+
+A) Compile-Time Polymorphism
+
+This type is decided at compile time, before the program runs.
+It includes function overloading and operator overloading.
+
+Function Overloading means defining the same function name multiple
+times but with different parameters. The compiler picks the right
+version depending on the arguments given.
+
+   int add(int a, int b) { return a + b; }
+   double add(double a, double b) { return a + b; }
+   int add(int a, int b, int c) { return a + b + c; }
+
+When we call add(2, 3), the compiler knows to use the first version.
+When we call add(1.5, 2.5), it uses the second. This is convenient
+because we don't need different function names for similar operations.
+
+Operator Overloading allows us to redefine how operators like +, -,
+or == work for our own classes. For example:
+
+   class Point {
+   public:
+       int x, y;
+       Point operator+(Point p) {
+           Point result;
+           result.x = x + p.x;
+           result.y = y + p.y;
+           return result;
+       }
+   };
+
+Now we can write Point p3 = p1 + p2; and it will add the coordinates
+correctly. Without operator overloading, we would have to write a
+separate method and call it manually every time.
+
+B) Runtime Polymorphism
+
+Runtime polymorphism is more powerful and is resolved while the
+program is actually running. It works through virtual functions and
+function overriding.
+
+A virtual function is a function in the base class that is meant to
+be overridden by derived classes. When we call the function through
+a base class pointer, C++ automatically calls the correct version
+based on the actual object type.
+
+   class Shape {
+   public:
+       virtual void draw() { cout << "Drawing a shape.\n"; }
+   };
+
+   class Circle : public Shape {
+   public:
+       void draw() override { cout << "Drawing a circle.\n"; }
+   };
+
+   class Rectangle : public Shape {
+   public:
+       void draw() override { cout << "Drawing a rectangle.\n"; }
+   };
+
+   int main() {
+       Shape* s;
+       Circle c;
+       Rectangle r;
+       s = &c;  s->draw();  // Output: Drawing a circle.
+       s = &r;  s->draw();  // Output: Drawing a rectangle.
+   }
+
+Even though we are using a Shape pointer, the right draw() method is
+called depending on the actual object. This is extremely useful in
+large programs where we need to handle many different object types
+through a single interface.
+
+
+---
+
+PART 3: DYNAMIC MEMORY ALLOCATION IN C++
+
+In normal programming, when we declare a variable or array, we must
+know its size before the program runs. But in real applications, we
+often do not know in advance how much data a user will enter. This
+is where dynamic memory allocation becomes important.
+
+Dynamic memory allocation means requesting memory from the computer
+during program execution, using the "new" keyword in C++. When we
+are done using that memory, we release it using "delete" to avoid
+wasting resources.
+
+Allocating a single variable:
+   int* ptr = new int;
+   *ptr = 100;
+   cout << *ptr;
+   delete ptr;
+   ptr = nullptr;
+
+Allocating an array dynamically:
+   int n;
+   cout << "How many students? ";
+   cin >> n;
+   int* scores = new int[n];  // size decided at runtime
+   // ... use the array ...
+   delete[] scores;
+   scores = nullptr;
+
+Allocating objects dynamically:
+   LibraryBook* b = new LibraryBook(101, "C++ Guide", "Alice");
+   b->displayBook();
+   delete b;
+
+The importance of dynamic allocation is clear in programs like a
+library system where the number of books is not fixed. Without it,
+we would have to declare a very large fixed array and waste memory,
+or limit the program unnecessarily.
+
+MEMORY LEAKS:
+
+One problem that can happen with dynamic memory is a memory leak.
+This occurs when a programmer allocates memory using "new" but forgets
+to release it using "delete." Over time, the program keeps consuming
+more and more memory without freeing any, which can slow down or
+crash the system.
+
+A simple example of a memory leak:
+
+   void example() {
+       int* p = new int(50);
+       // forgot delete p; — this is a memory leak
+   }
+
+Every time example() is called, 4 bytes of memory are lost forever
+until the program ends. In big programs with thousands of calls,
+this becomes a serious problem.
+
+HOW DESTRUCTORS HELP:
+
+The destructor in C++ is a special method that runs automatically
+when an object is destroyed — either when it goes out of scope or
+when delete is called on it. This makes destructors the perfect place
+to free any memory that was allocated inside the class.
+
+   class Student {
+       int* grades;
+   public:
+       Student(int n) { grades = new int[n]; }
+       ~Student() {
+           delete[] grades;
+           cout << "Student object destroyed, memory freed.\n";
+       }
+   };
+
+By putting delete[] inside the destructor, we guarantee that memory
+is always released properly, even if the programmer does not call
+delete manually. This is one reason why destructors are so important
+in C++ classes that use dynamic memory.
+
+
+---
+
+CONCLUSION
+
+Having studied these three concepts — inheritance, polymorphism, and
+dynamic memory allocation — I can see why they form the backbone of
+C++ Object-Oriented Programming. Inheritance lets us build new classes
+on top of existing ones without rewriting shared code. Polymorphism
+lets the same function or interface behave differently depending on
+the object, making programs flexible and easier to extend. Dynamic
+memory allocation gives programs the ability to handle data of unknown
+size at runtime, while proper use of destructors ensures that memory
+is managed correctly and no leaks occur. Together, these three concepts
+allow programmers to design software that is clean, organized, powerful,
+and efficient.
+
+---
+END OF ESSAY
